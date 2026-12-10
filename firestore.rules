@@ -1,0 +1,80 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net (Default Deny Catch-All)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Reusable Security Primitives
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        (
+          request.auth.token.email == 'hafizmehran735@gmail.com' &&
+          request.auth.token.email_verified == true
+        ) ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // 3. Entity Validation Blueprints (Synchronized with firebase-blueprint.json)
+    function isValidProWaitlistSignup(data) {
+      return data.keys().hasAll(['email', 'source', 'createdAt']) &&
+        data.keys().hasOnly(['email', 'planInterest', 'source', 'createdAt']) &&
+        data.email is string &&
+        data.email.size() >= 5 &&
+        data.email.size() <= 160 &&
+        data.email.matches('^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$') &&
+        data.source is string &&
+        data.source.size() >= 1 &&
+        data.source.size() <= 80 &&
+        (!('planInterest' in data) || (
+          data.planInterest is string &&
+          data.planInterest.size() <= 32 &&
+          data.planInterest in ['pro_monthly', 'pro_annual', 'team_api']
+        )) &&
+        data.createdAt is timestamp;
+    }
+
+    // 4. Collection Rules
+    match /pro_waitlist/{signupId} {
+      allow get: if isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(signupId) &&
+        isValidProWaitlistSignup(incoming()) &&
+        incoming().createdAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(signupId) &&
+        isValidProWaitlistSignup(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['email', 'planInterest', 'source']);
+      allow delete: if isAdmin() && isValidId(signupId);
+    }
+
+    match /admins/{adminId} {
+      allow get: if isSignedIn() && isValidId(adminId) && request.auth.uid == adminId;
+      allow list, create, update, delete: if false;
+    }
+
+    match /test/{docId} {
+      allow read, write: if false;
+    }
+  }
+}

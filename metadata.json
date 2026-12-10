@@ -1,0 +1,8 @@
+{
+  "name": "AI SEO Rank Tools - Google Search Intelligence & SEO Suite",
+  "description": "All-in-one Google Search Intelligence and SEO Suite featuring Keyword Research, Keywords Generated, Keywords Explorer, AI Meta Optimizer, Schema JSON-LD builder, and 1-click embeddable widget for website monetization.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

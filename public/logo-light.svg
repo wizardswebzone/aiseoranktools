@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 128" width="740" height="128" role="img" aria-label="AI SEO Rank Tools">
+  <defs>
+    <linearGradient id="brandIconGradLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#4338CA" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#brandIconGradLight)" />
+  <circle cx="56" cy="60" r="31" fill="none" stroke="#FFFFFF" stroke-width="10" />
+  <line x1="78" y1="82" x2="98" y2="102" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" />
+  <rect x="39" y="57" width="8" height="18" rx="3" fill="#FFFFFF" />
+  <rect x="52" y="49" width="8" height="26" rx="3" fill="#FFFFFF" />
+  <rect x="65" y="40" width="8" height="35" rx="3" fill="#FFFFFF" />
+  <path d="M100 14 L104.2 25.8 L116 30 L104.2 34.2 L100 46 L95.8 34.2 L84 30 L95.8 25.8 Z" fill="#38BDF8" />
+  <text x="150" y="86" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="64" font-weight="800" letter-spacing="-1.5">
+    <tspan fill="#0F172A">AI SEO </tspan><tspan fill="#2563EB">Rank Tools</tspan>
+  </text>
+</svg>

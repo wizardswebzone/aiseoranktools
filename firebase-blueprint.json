@@ -1,0 +1,45 @@
+{
+  "entities": {
+    "ProWaitlistSignup": {
+      "title": "ProWaitlistSignup",
+      "description": "Email signup submitted for the upcoming Pro plan waitlist on /pro.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Normalized subscriber email address.",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
+        },
+        "planInterest": {
+          "type": "string",
+          "description": "Selected future Pro tier interest.",
+          "enum": ["pro_monthly", "pro_annual", "team_api"],
+          "maxLength": 32
+        },
+        "source": {
+          "type": "string",
+          "description": "Page or CTA source identifier.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the waitlist submission."
+        }
+      },
+      "required": ["email", "source", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/pro_waitlist/{signupId}": {
+      "schema": {
+        "$ref": "#/entities/ProWaitlistSignup"
+      },
+      "description": "Waitlist email signups collected from /pro before payments launch."
+    }
+  }
+}

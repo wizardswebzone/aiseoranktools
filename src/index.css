@@ -1,0 +1,326 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-code-bg: var(--code-bg);
+  --color-code-text: var(--code-text);
+  --color-code-muted: var(--code-muted);
+  --color-code-border: var(--code-border);
+  --color-input-bg: var(--input-bg);
+  --color-input-text: var(--input-text);
+  --color-input-border: var(--input-border);
+  --color-input-border-focus: var(--input-border-focus);
+  --color-placeholder: var(--placeholder);
+  --color-disabled-bg: var(--disabled-bg);
+  --color-disabled-text: var(--disabled-text);
+  --color-selection-bg: var(--selection-bg);
+  --color-tooltip-bg: var(--tooltip-bg);
+  --color-tooltip-text: var(--tooltip-text);
+  --color-dropzone-bg: var(--dropzone-bg);
+  --color-dropzone-border: var(--dropzone-border);
+}
+
+:root {
+  color-scheme: light;
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-2: #F1F5F9;
+  --text: #0F172A;
+  --text-muted: #475569;
+  --border: #E2E8F0;
+  --primary: #2563EB;
+  --primary-hover: #1D4ED8;
+  --success: #059669;
+  --warning: #D97706;
+  --danger: #DC2626;
+  --code-bg: #0F172A;
+  --code-text: #F1F5F9;
+  --code-muted: #CBD5E1;
+  --code-border: #334155;
+
+  /* Form controls, states & tooltips */
+  --input-bg: #FFFFFF;
+  --input-text: #0F172A;
+  --input-border: #CBD5E1;
+  --input-border-focus: #2563EB;
+  --placeholder: #64748B;
+  --disabled-bg: #F1F5F9;
+  --disabled-text: #64748B;
+  --selection-bg: #BFDBFE;
+  --tooltip-bg: #0F172A;
+  --tooltip-text: #F8FAFC;
+  --dropzone-bg: #F8FAFC;
+  --dropzone-border: #CBD5E1;
+
+  /* Brand & vibrant category colors */
+  --cat-research: #2563EB;
+  --cat-research-bg: #DBEAFE;
+  --cat-onpage: #7C3AED;
+  --cat-onpage-bg: #EDE9FE;
+  --cat-content: #D97706;
+  --cat-content-bg: #FEF3C7;
+  --cat-video: #E11D48;
+  --cat-video-bg: #FFE4E6;
+  --cat-technical: #059669;
+  --cat-technical-bg: #D1FAE5;
+  --cat-image: #DB2777;
+  --cat-image-bg: #FCE7F3;
+  --cat-pdf: #DC2626;
+  --cat-pdf-bg: #FEE2E2;
+  --cat-aiwriting: #4F46E5;
+  --cat-aiwriting-bg: #E0E7FF;
+  --cat-text: #475569;
+  --cat-text-bg: #F1F5F9;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0B1120;
+  --surface: #111827;
+  --surface-2: #1F2937;
+  --text: #F1F5F9;
+  --text-muted: #94A3B8;
+  --border: #273244;
+  --primary: #2563EB;
+  --primary-hover: #1D4ED8;
+  --success: #10B981;
+  --warning: #F59E0B;
+  --danger: #EF4444;
+  --code-bg: #030712;
+  --code-text: #F1F5F9;
+  --code-muted: #CBD5E1;
+  --code-border: #1E293B;
+
+  /* Form controls, states & tooltips */
+  --input-bg: #0F172A;
+  --input-text: #F1F5F9;
+  --input-border: #334155;
+  --input-border-focus: #60A5FA;
+  --placeholder: #94A3B8;
+  --disabled-bg: #1E293B;
+  --disabled-text: #94A3B8;
+  --selection-bg: #1E3A8A;
+  --tooltip-bg: #F1F5F9;
+  --tooltip-text: #0F172A;
+  --dropzone-bg: #0F172A;
+  --dropzone-border: #475569;
+
+  /* Bright luminous category colors for dark mode */
+  --cat-research: #60A5FA;
+  --cat-research-bg: rgba(59, 130, 246, 0.22);
+  --cat-onpage: #A78BFA;
+  --cat-onpage-bg: rgba(139, 92, 246, 0.22);
+  --cat-content: #FBBF24;
+  --cat-content-bg: rgba(245, 158, 11, 0.22);
+  --cat-video: #FB7185;
+  --cat-video-bg: rgba(244, 63, 94, 0.15);
+  --cat-technical: #34D399;
+  --cat-technical-bg: rgba(16, 185, 129, 0.22);
+  --cat-image: #F472B6;
+  --cat-image-bg: rgba(236, 72, 153, 0.15);
+  --cat-pdf: #F87171;
+  --cat-pdf-bg: rgba(239, 68, 68, 0.15);
+  --cat-aiwriting: #818CF8;
+  --cat-aiwriting-bg: rgba(99, 102, 241, 0.15);
+  --cat-text: #94A3B8;
+  --cat-text-bg: rgba(148, 163, 184, 0.15);
+}
+
+[data-theme="dark"] .text-primary,
+[data-theme="dark"] .hover\:text-primary:hover,
+[data-theme="dark"] .group:hover .group-hover\:text-primary {
+  color: #60A5FA !important;
+}
+
+.brand-logo-light {
+  display: block;
+}
+
+.brand-logo-dark {
+  display: none;
+}
+
+[data-theme="dark"] .brand-logo-light {
+  display: none;
+}
+
+[data-theme="dark"] .brand-logo-dark {
+  display: block;
+}
+
+@layer base {
+  html, body {
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    background-color: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  ::selection {
+    background-color: var(--selection-bg);
+    color: var(--text);
+  }
+
+  code, pre {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Global Form Inputs, Placeholders, Disabled/Readonly, Autofill & Focus Rings */
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--placeholder) !important;
+    opacity: 1 !important;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="button"]):not([type="submit"]):not([type="reset"]),
+  textarea,
+  select {
+    background-color: var(--input-bg);
+    color: var(--input-text);
+    border-color: var(--input-border);
+  }
+
+  select option,
+  select optgroup {
+    background-color: var(--input-bg);
+    color: var(--input-text);
+  }
+
+  input:disabled,
+  textarea:disabled,
+  select:disabled {
+    background-color: var(--disabled-bg) !important;
+    color: var(--disabled-text) !important;
+    cursor: not-allowed;
+  }
+
+  input[readonly],
+  textarea[readonly] {
+    background-color: var(--surface-2) !important;
+    color: var(--text) !important;
+    cursor: text;
+  }
+
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="range"] {
+    accent-color: var(--primary);
+  }
+
+  input[type="file"] {
+    color: var(--input-text);
+    background-color: var(--input-bg);
+    border-color: var(--input-border);
+  }
+
+  input[type="file"]::file-selector-button {
+    background-color: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--input-border);
+    border-radius: 0.5rem;
+    padding: 0.375rem 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 0.75rem;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  textarea:-webkit-autofill:hover,
+  textarea:-webkit-autofill:focus,
+  select:-webkit-autofill,
+  select:-webkit-autofill:hover,
+  select:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--input-text);
+    caret-color: var(--input-text);
+    box-shadow: 0 0 0 1000px var(--input-bg) inset;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="button"]):not([type="submit"]):not([type="reset"]):focus,
+  textarea:focus,
+  select:focus,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--input-border-focus);
+    outline-offset: 0px;
+    border-color: var(--input-border-focus);
+  }
+
+  /* Accessible focus indicators */
+  :focus-visible {
+    outline: 2px solid var(--input-border-focus);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 640px) {
+    button, [role="button"], a.btn-mobile, input[type="text"], input[type="search"], select {
+      min-height: 44px;
+    }
+  }
+}
+
+/* Hide scrollbar for smooth carousel scrolling */
+.no-scrollbar::-webkit-scrollbar,
+.scrollbar-none::-webkit-scrollbar {
+  display: none !important;
+}
+
+.no-scrollbar,
+.scrollbar-none {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+/* Defer layout and paint work for below-the-fold documentation and footer */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+.cv-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 520px;
+}

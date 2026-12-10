@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="AI SEO Rank Tools logo">
+  <title>AI SEO Rank Tools</title>
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#4f46e5" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="110" fill="url(#grad)" />
+  <g fill="none" stroke="#ffffff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" transform="translate(106, 106)">
+    <!-- Globe outline -->
+    <circle cx="150" cy="150" r="130" />
+    <path d="M 20 150 H 280" />
+    <path d="M 150 20 A 130 130 0 0 1 150 280 A 130 130 0 0 1 150 20" />
+    <!-- Rising search growth arrow -->
+    <path d="M 85 200 L 135 150 L 175 185 L 235 110" stroke="#38bdf8" stroke-width="28" />
+    <path d="M 200 110 H 235 V 145" stroke="#38bdf8" stroke-width="28" />
+  </g>
+</svg>
