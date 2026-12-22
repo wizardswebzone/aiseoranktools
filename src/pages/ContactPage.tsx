@@ -8,6 +8,9 @@ export const ContactPage: React.FC = () => {
   const [email, setEmail] = useState('');
   const [subject, setSubject] = useState('General Support');
   const [message, setMessage] = useState('');
+  const [website, setWebsite] = useState('');
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState('');
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -17,10 +20,29 @@ export const ContactPage: React.FC = () => {
     }
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (sending) return;
     if (!name.trim() || !email.trim() || !message.trim()) return;
-    setSubmitted(true);
+    setSending(true);
+    setError('');
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, subject, message, website }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        setError(data.error || `Sorry, your message could not be sent. Please email us at ${CONTACT_EMAIL}.`);
+        return;
+      }
+      setSubmitted(true);
+    } catch {
+      setError(`Sorry, your message could not be sent. Please email us at ${CONTACT_EMAIL}.`);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -170,12 +192,32 @@ export const ContactPage: React.FC = () => {
                 />
               </div>
 
+              {/* Honeypot field to stop spam bots. Hidden from real visitors. */}
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="contact-website">Website</label>
+                <input
+                  id="contact-website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                />
+              </div>
+
+              {error && (
+                <p role="alert" className="text-xs text-red-600 dark:text-red-400">
+                  {error}
+                </p>
+              )}
+
               <button
                 type="submit"
+                disabled={sending}
                 className="w-full py-2.5 bg-primary hover:bg-primary-hover text-white rounded-lg text-xs font-bold transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Send className="w-3.5 h-3.5" />
-                <span>Submit Message</span>
+                <span>{sending ? 'Sending...' : 'Submit Message'}</span>
               </button>
             </form>
           )}
