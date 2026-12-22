@@ -33,6 +33,7 @@ import {
   absoluteUrl,
 } from "./src/config";
 import { buildAdsTxtContent } from "./server/adsTxt";
+import { registerContactRoute } from "./server/contact";
 import {
   getToolContentByPath,
   HOME_INTRO,
@@ -300,6 +301,9 @@ app.use(securityHeadersMiddleware);
 app.use(corsMiddleware);
 app.use("/api", apiOriginCheckMiddleware);
 app.use("/api", nonAiRateLimitMiddleware);
+
+// Contact form: emails /contact submissions to CONTACT_EMAIL
+registerContactRoute(app);
 
 // Safe Mode Host Redirect Middleware
 app.use((req, res, next) => {
