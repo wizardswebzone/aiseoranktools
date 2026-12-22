@@ -27,7 +27,7 @@ const rawContactEmail =
     ? window.__CONTACT_EMAIL__
     : typeof process !== 'undefined' && process.env?.CONTACT_EMAIL?.trim()
     ? process.env.CONTACT_EMAIL.trim()
-    : 'contact@aiseoranktools.com';
+    : 'aiseoranktools@gmail.com';
 
 export const CONTACT_EMAIL = rawContactEmail;
 
